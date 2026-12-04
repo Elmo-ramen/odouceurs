@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hồ sơ chuyên môn · Triển khai & Customer Success</title>
+<style>
+:root{
+  --bg:#f5f8f3;--bg2:#eef3ec;--panel:#ffffff;--panel2:#f7faf6;--line:#dce5d9;--line2:#c6d4c2;
+  --txt:#18271e;--soft:#364a3d;--mut:#62756a;
+  --acc:#1f8a52;--acc2:#4fb57f;--gold:#17653f;--red:#c0504d;--org:#b9702a;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 500px at 85% -5%,#cfe9d8aa,transparent 70%),
+    radial-gradient(700px 400px at -5% 30%,#e3efd9aa,transparent 70%),
+    var(--bg);
+  color:var(--txt);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px 90px}
+a{color:inherit}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:#f5f8f3e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1140px;margin:0 auto;padding:0 22px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.top b{font-size:13px;letter-spacing:.14em;color:var(--acc);margin-right:14px;white-space:nowrap}
+.top a{color:var(--mut);text-decoration:none;padding:14px 12px;font-size:13px;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}
+.top a:hover{color:var(--txt);border-color:var(--acc)}
+/* section titles */
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:72px 0 8px}
+h2.big{font-size:30px;line-height:1.25;max-width:24ch;margin-bottom:10px}
+.lead{color:var(--soft);max-width:68ch}
+/* hero */
+.hero{display:grid;grid-template-columns:270px 1fr;gap:34px;padding-top:46px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.fut{position:relative;border-radius:24px;padding:20px 18px 18px;background:linear-gradient(155deg,#d9f1e2 0%,#7cc79b 50%,#2c7a52 100%);color:#0e2a1a;box-shadow:0 20px 40px #1b3a2a33,inset 0 0 0 2px #ffffff88;max-width:290px}
+.fut:after{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(120deg,transparent 30%,#ffffff40 48%,transparent 62%);pointer-events:none}
+.fut .ovr{font-size:58px;font-weight:900;line-height:1}
+.fut .pos{font-weight:800;letter-spacing:.1em;font-size:14px}
+.fut .avatar{margin:12px auto 10px;width:112px;height:112px;border-radius:50%;background:#2a1a0022;display:grid;place-items:center;font-size:42px;font-weight:900;border:3px solid #2a1a0044}
+.fut .nm{text-align:center;font-weight:900;font-size:18px;letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid #2a1a0055;padding-bottom:8px}
+.fut .six{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin-top:10px;font-weight:800;font-size:13.5px}
+.fut .six b{font-weight:900;margin-right:6px}
+.hero h1{font-size:40px;line-height:1.15;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .who{color:var(--acc);font-weight:700;margin:14px 0 6px}
+.hero p{color:var(--soft);max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:900;color:var(--acc);line-height:1.1}
+.kpi .l{font-size:12px;color:var(--mut);margin-top:4px}
+/* method */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+@media(max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative}
+.step .n{font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.12em}
+.step h3{font-size:15.5px;margin:6px 0 6px}
+.step p{font-size:13px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:12.5px;color:var(--soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px;position:relative}
+@media(max-width:900px){.flow{grid-template-columns:1fr}}
+.ph{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 18px;position:relative}
+.ph>h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.ph:not(:last-child):after{content:"\2192";position:absolute;right:-22px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--acc);font-weight:800}
+@media(max-width:900px){.ph:not(:last-child):after{content:"\2193";right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%)}}
+.nd{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:11px 13px}
+.nd+.nd{margin-top:22px;position:relative}
+.nd+.nd:before{content:"\2193";position:absolute;left:50%;top:-20px;transform:translateX(-50%);color:var(--acc);font-weight:800}
+.nd .n{font-size:11px;font-weight:800;color:var(--acc);letter-spacing:.12em}
+.nd h4{font-size:14.5px;margin:2px 0 4px}
+.nd p{font-size:12.5px;color:var(--mut)}
+.nd .out{margin-top:7px;font-size:12px;color:var(--gold);font-weight:700}
+.nd .out:before{content:"\21B3  Ra: ";font-weight:800}
+.nd.end{background:var(--acc);border-color:var(--acc)}
+.nd.end h4,.nd.end p{color:#fff}
+.loop{margin-top:14px;border:1px dashed var(--acc);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--soft)}
+.loop b{color:var(--gold)}
+/* filter */
+.filters{position:sticky;top:48px;z-index:10;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin-top:20px;background:linear-gradient(var(--bg) 70%,transparent)}
+.fbtn{cursor:pointer;border:1px solid var(--line2);background:var(--panel);color:var(--soft);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;font-family:inherit}
+.fbtn:hover{border-color:var(--acc)}
+.fbtn.on{background:var(--acc);color:#ffffff;border-color:var(--acc)}
+.fbtn span{opacity:.7;margin-left:6px;font-weight:700}
+/* cases */
+.case{margin-top:20px;border-radius:22px;background:linear-gradient(180deg,var(--panel2),var(--panel) 40%);border:1px solid var(--line);overflow:hidden;position:relative}
+.case:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--acc))}
+.case .hd{padding:24px 28px 8px 32px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--acc))}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--acc))}
+.case h3{font-size:23px;line-height:1.3;margin:8px 0 10px;max-width:34ch}
+.ctx{color:var(--mut);font-size:13.5px;max-width:78ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:#eef4ec;border:1px solid var(--line2);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--soft)}
+.chip b{color:var(--gold)}
+.quote{margin:18px 28px 6px 32px;padding:16px 18px;border-left:3px solid var(--c,var(--acc));background:#eef4ec;border-radius:0 12px 12px 0;color:var(--soft);font-size:14.5px}
+.quote small{display:block;color:var(--mut);margin-top:6px;font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:14px 0 0 4px;border-top:1px solid var(--line)}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.col{padding:20px 24px 20px 28px;border-right:1px solid var(--line)}
+.col:last-child{border-right:0}
+@media(max-width:900px){.col{border-right:0;border-bottom:1px solid var(--line)}}
+.col h4{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--acc));margin-bottom:8px}
+.col p,.col li{font-size:14px;color:var(--soft)}
+.col ul{padding-left:18px}
+.col li{margin:5px 0}
+.col b{color:var(--txt)}
+.res{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);background:#eef4ec}
+@media(max-width:900px){.res{grid-template-columns:1fr}}
+.res>div{padding:18px 28px 20px 32px}
+.res>div+div{border-left:1px solid var(--line)}
+@media(max-width:900px){.res>div+div{border-left:0;border-top:1px solid var(--line)}}
+.res h4{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.res p{font-size:14px;color:var(--soft)}
+details.tech{border-top:1px solid var(--line);padding:0 28px 0 32px}
+details.tech summary{cursor:pointer;padding:12px 0;font-size:12.5px;color:var(--mut);font-weight:600}
+details.tech summary:hover{color:var(--acc)}
+details.tech ul{padding:0 0 14px 18px;font-size:13px;color:var(--mut)}
+details.tech li{margin:4px 0}
+.todo{display:inline-block;border:1px dashed var(--org);color:var(--org);border-radius:8px;padding:2px 10px;font-size:12.5px;margin-top:8px}
+.hidden{display:none}
+/* mirror */
+.mirror{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:860px){.mirror{grid-template-columns:1fr}}
+.m{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.m h3{font-size:14.5px;margin-bottom:6px}
+.m p{font-size:13px;color:var(--mut)}
+.m .nx{margin-top:10px;font-size:13px;color:var(--acc)}
+/* skills + tools */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.attr{display:grid;grid-template-columns:150px 1fr 30px;gap:10px;align-items:center;margin:9px 0;font-size:13.5px}
+.bar{height:7px;background:#eef4ec;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.attr b{text-align:right;color:var(--gold)}
+.tool{padding:12px 0;border-bottom:1px solid var(--line)}
+.tool:last-child{border:0}
+.tool h3{font-size:14px}
+.tool p{font-size:13px;color:var(--mut)}
+.note{margin-top:46px;font-size:12px;color:var(--mut);border-top:1px dashed var(--line);padding-top:14px}
+/* v2 layout */
+.ov{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;padding-top:56px;align-items:start}
+@media(max-width:860px){.ov{grid-template-columns:1fr}}
+.ov h1{font-size:40px;line-height:1.15;letter-spacing:-.01em}
+.ov h1 em{font-style:normal;color:var(--acc)}
+.ov .who{color:var(--acc);font-weight:700;margin:14px 0 8px}
+.ov p{color:var(--soft);max-width:60ch}
+.scope{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.scope dt{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800;margin-top:12px}
+.scope dt:first-child{margin-top:0}
+.scope dd{font-size:14px;color:var(--soft);margin-top:3px}
+.tw{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.ptab{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+.ptab th{text-align:left;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.ptab td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}
+.ptab tr:last-child td{border-bottom:0}
+.ptab td b{color:var(--txt)}
+.ib{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--txt)}
+.ib i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.role{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;border:1px solid var(--line2);color:var(--soft)}
+.role.r1{background:var(--acc);border-color:var(--acc);color:#fff}
+.role.r2{border-color:var(--acc);color:var(--acc)}
+.lnk{color:var(--acc);font-weight:700;text-decoration:none}
+.cs2{margin-top:22px;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:hidden;position:relative}
+.cs2:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.cs2 .hd{padding:24px 28px 14px 32px}
+.cs2 .rl{margin-top:10px;font-size:13px;color:var(--mut)}
+.rw{display:grid;grid-template-columns:190px 1fr;border-top:1px solid var(--line)}
+@media(max-width:760px){.rw{grid-template-columns:1fr}}
+.rw>h4{padding:16px 10px 16px 32px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.rw>div{padding:14px 28px 14px 10px}
+@media(max-width:760px){.rw>h4{padding-bottom:0}.rw>div{padding-left:32px}}
+.rw p,.rw li{font-size:14px;color:var(--soft)}
+.rw ul{padding-left:18px}
+.rw li{margin:5px 0}
+.rw b{color:var(--txt)}
+.oth{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:900px){.oth{grid-template-columns:1fr}}
+.oc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;border-top:3px solid var(--c)}
+.oc h3{font-size:15px;line-height:1.35;margin:6px 0}
+.oc p{font-size:13px;color:var(--mut)}
+.oc .mods{margin-top:10px;font-size:12.5px;color:var(--soft)}
+.sk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:900px){.sk{grid-template-columns:1fr}}
+.sk .card h3{font-size:15px;margin-bottom:5px}
+.sk .card p{font-size:13px;color:var(--mut)}</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <b id="brand">HỒ SƠ</b>
+  <a href="#gioi-thieu">Giới thiệu</a>
+  <a href="#danh-muc">Danh mục dự án</a>
+  <a href="#case-study">Case study</a>
+  <a href="#du-an-khac">Dự án khác</a>
+  <a href="#ky-nang">Kỹ năng & công cụ</a>
+  <a href="#lien-he">Liên hệ</a>
+</div></div>
+
+<div class="wrap">
+
+<section class="ov" id="gioi-thieu">
+  <div>
+    <h1>Mình không chỉ cấu hình hệ thống.<br><em>Mình tìm xem khách thật sự đang vướng ở đâu.</em></h1>
+    <div class="who" id="who"></div>
+    <p>Triển khai quy trình và quản lý công việc cho doanh nghiệp Việt trên nền tảng Base. Trang này gồm danh mục các dự án đã tham gia và vài case phân tích sâu: bối cảnh khách, vấn đề, điều mình nhận ra, cách giải và bài học.</p>
+  </div>
+  <dl class="scope">
+    <dt>Vai trò</dt><dd>Implementation / Customer Success: khảo sát, thiết kế quy trình, cấu hình, đào tạo</dd>
+    <dt>Phạm vi triển khai</dt><dd>Quản lý dự án và công việc, quy trình phê duyệt, bán hàng liên kết quy trình, tự động hóa, tài liệu hướng dẫn</dd>
+    <dt>Ngành đã làm</dt><dd id="indlist"></dd>
+    <dt>Có thể đảm nhận</dt><dd>Implementation Consultant · Business Analyst · Customer Success · Project Coordinator</dd>
+  </dl>
+</section>
+
+<section id="danh-muc">
+  <div class="eyebrow">Danh mục dự án</div>
+  <h2 class="big">Các dự án đã tham gia</h2>
+  <p class="lead">Khách hàng đã ẩn danh. Cột "Phần mình làm" cho biết mình trực tiếp phụ trách, phối hợp hay hỗ trợ.</p>
+  <div class="tw"><table class="ptab"><thead><tr><th>Ngành</th><th>Dự án</th><th>Quy mô</th><th>Phần mình làm</th><th>Mảng triển khai</th><th></th></tr></thead><tbody id="ptab"></tbody></table></div>
+</section>
+
+<section id="case-study">
+  <div class="eyebrow">Case study</div>
+  <h2 class="big">Bốn dự án phân tích sâu</h2>
+  <p class="lead">Mỗi case có cùng khung: bối cảnh, vấn đề, điều nhận ra, giải pháp, sản phẩm bàn giao, bài học.</p>
+  <div id="cases"></div>
+</section>
+
+<section id="du-an-khac">
+  <div class="eyebrow">Dự án khác</div>
+  <h2 class="big">Các dự án còn lại</h2>
+  <div class="oth" id="oth"></div>
+</section>
+
+<section id="ky-nang">
+  <div class="eyebrow">Kỹ năng & công cụ</div>
+  <h2 class="big">Mình làm được gì, và đã xây gì để làm nhanh hơn</h2>
+  <div class="sk" id="sk"></div>
+  <div class="two">
+    <div class="card" id="tools"></div>
+    <div class="card"><h3 style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:10px">Mình tự soi lại</h3><div id="mirror"></div></div>
+  </div>
+</section>
+
+<section id="lien-he" style="margin-top:60px">
+  <div class="card"><div class="eyebrow" style="margin:0 0 8px">Liên hệ</div><div id="contact" style="color:var(--soft)"></div></div>
+</section>
+
+<p class="note">Khách hàng đã ẩn danh. Nội dung lấy từ tài liệu công việc; chỗ chưa có thông tin được đánh dấu để bổ sung.</p>
+</div>
+
+<script>
+/* ============ CHỈNH Ở ĐÂY ============ */
+const ME = {
+  name: "HỌ TÊN CỦA BẠN",
+  who: "Implementation & Customer Success · Nền tảng quản trị doanh nghiệp Base",
+  contact: "Email: ... · Zalo/SĐT: ... · LinkedIn: ..."
+};
+const INDUSTRIES = {
+  noithat:{name:"Nội thất",color:"#1f8a52"},
+  ketoan:{name:"Kế toán – thuế",color:"#3b78b5"},
+  bds:{name:"Bất động sản",color:"#b08a2e"},
+  xnk:{name:"Xuất nhập khẩu",color:"#c27a3a"},
+  thucpham:{name:"Thực phẩm",color:"#b5567e"},
+  hoc:{name:"Thực hành",color:"#7d63b5"},
+  xaydung:{name:"Xây dựng",color:"#2a9a9a"}
+};
+/* role: 1 = trực tiếp phụ trách, 2 = phối hợp, 3 = hỗ trợ, 0 = chưa điền */
+const META = {
+  noithat:{short:"Công ty nội thất",scale:"~10 người, ~15 công trình cùng lúc",role:1,mods:"Quản lý dự án (Wework)",deep:true},
+  ketoan:{short:"Văn phòng kế toán – thuế",scale:"121 công ty khách, 14 nhóm kế toán",role:1,mods:"Quản lý dự án (Wework)",deep:true},
+  bds:{short:"Công ty bất động sản",scale:"3 quy trình tài chính liên kết",role:0,mods:"Quy trình (BPM)",deep:true},
+  xnk:{short:"Công ty sản xuất & xuất khẩu",scale:"Phòng Filler 6 quy trình; phòng may mặc",role:1,mods:"Bán hàng, Quy trình, Tự động hóa",deep:true},
+  xaydung:{short:"Công ty xây dựng",scale:"",role:3,mods:"Thiết lập, đào tạo ứng dụng văn phòng",deep:false},
+  thucpham:{short:"Xưởng bánh (bản demo)",scale:"25 mặt hàng, 7 nhà cung cấp (dữ liệu mẫu)",role:0,mods:"Quy trình mua hàng (BPM)",deep:false},
+  hoc:{short:"Bài thực hành nội bộ",scale:"",role:0,mods:"Prospect, Lead, Sales",deep:false}
+};
+const ROLE={1:["r1","Trực tiếp"],2:["r2","Phối hợp"],3:["","Hỗ trợ"]};
+const SK = [
+ ["Khảo sát & phát hiện vấn đề","Đọc tài liệu trước, săn chỗ các nguồn lệch nhau, hỏi theo thứ tự ưu tiên, bác giả thuyết sai sau buổi gặp."],
+ ["Vẽ quy trình & phân quyền","Mô tả từng bước: ai làm, hạn nào, bàn giao gì cho bước sau."],
+ ["Cấu hình trên Base","Quản lý dự án, quy trình, bán hàng, mẫu in, trường dữ liệu."],
+ ["Tự động hóa & tích hợp","Nối bán hàng sang quy trình, kết nối qua API, chống tạo trùng."],
+ ["Tài liệu & hướng dẫn","Hướng dẫn có ảnh khoanh nút, video, bản tổng kết buổi họp có người – việc – hạn."],
+ ["Đào tạo & go-live","Hướng dẫn theo vai trò, thu phản hồi sau buổi đào tạo."]
+];const CASES = [
+{
+ ind:"noithat",
+ title:"Khách bỏ phần mềm cũ sau vài tuần. Mình đoán họ lười, và mình đoán sai.",
+ ctx:"Một công ty thiết kế và giám sát thi công nội thất nhà ở, khoảng 15–20 người. Họ từng dùng một công cụ quản lý việc miễn phí, bỏ sau vài tuần rồi quay lại nhắn tin Zalo.",
+ chips:["~15 công trình, có lúc ~40","8 hạng mục cho mỗi công trình","~10 người thiết kế","Buổi khảo sát 57 phút"],
+ problem:"Chủ công ty muốn nhìn được tiến độ từng công trình và biết mỗi người đang làm gì. Nhưng họ đã thử một lần và thất bại. Nếu không hiểu vì sao thất bại thì lần này cũng sẽ như vậy.",
+ spot:[
+  "Trước buổi gặp, mình chỉ có thông tin bán hàng và một tấm ảnh chụp công cụ cũ của khách. Từ đó mình vẽ được quy trình 7 giai đoạn của họ và tìm ra <b>6 chỗ thông tin tự mâu thuẫn</b> (ví dụ họ nói 5–10 dự án nhưng ảnh cho thấy khoảng 34).",
+  "Mình đoán họ bỏ vì phải ghi việc ở hai nơi. Trong buổi họp mình hỏi thẳng lý do và <b>đoán sai</b>: họ bỏ vì số công trình tăng lên nên khó tìm, và bản miễn phí hết hạn."
+ ],
+ did:[
+  "Viết lại đề xuất theo đúng nguyên nhân thật. Bỏ một bước \"khách duyệt\" mình định thêm, vì khách nói ghi chú lại là đủ, không cần phê duyệt.",
+  "Tìm ra <b>hai việc khách cần nhất</b>: tin nhắn bổ sung của chủ nhà không được rơi mất, và có một màn hình tổng cho chủ công ty thấy ai làm gì, hạn bao giờ.",
+  "Chốt cách làm việc chung theo 8 hạng mục. Ghi lại 5 quyết định (1 đã chốt, 4 còn mở) và giao bài cho cả hai bên, mỗi việc có người và hạn."
+ ],
+ quote:["\"Cứ xanh thì chả ai quan tâm.\"","Chủ công ty nói về việc báo đỏ khi quá hạn. Từ đó mình coi nhắc việc và báo đỏ là điều kiện để mọi người chịu dùng, không phải tính năng phụ."],
+ result:"Khách đồng ý vận hành theo 8 hạng mục và gửi lại file Excel tiến độ cùng danh sách công trình để mình dựng thử.",
+ lesson:"Màn hình tổng chưa hiện được người và hạn của từng hạng mục. Mình nói thẳng là chưa làm được và hẹn thử trên dữ liệu thật, không hứa suông. Điều này lộ muộn (phút thứ ~49 trên 57), lần sau mình tự thử trước và mang vài mẫu đến cho khách chọn.",
+ tech:[
+  "Dựng quy trình 7 giai đoạn từ ảnh bảng Kanban, bảng thuật ngữ của khách, 12 câu hỏi xếp hạng ưu tiên cho buổi 90 phút.",
+  "Gắn nhãn độ tin cậy cho từng dữ kiện (khách nói / tra được / suy đoán ngành / giả định); sau buổi nâng hoặc bác từng nhãn.",
+  "Viết blueprint giải pháp v1.0, cập nhật điểm đau theo lời khách."
+ ],
+ outcome:true
+},
+{
+ ind:"ketoan",
+ title:"Mỗi công ty khách một dự án riêng, hay gom tất cả vào một bảng?",
+ ctx:"Một văn phòng dịch vụ kế toán thuế, 14 nhóm kế toán phụ trách hàng trăm công ty khách. Việc được giao theo quý và đang theo dõi bằng một file Excel.",
+ chips:["121 công ty được đưa lên hệ thống","14 nhóm kế toán","61 công ty chưa nhập, có lý do","3 video hướng dẫn theo vai"],
+ problem:"Đưa toàn bộ danh sách khách lên phần mềm quản lý công việc. Làm cách đơn giản nhất (mỗi công ty một dự án) thì nhập được, nhưng chưa chắc dùng được.",
+ spot:[
+  "Việc ở đây ít đầu việc và lặp lại mỗi quý, nên điều chủ văn phòng cần là <b>nhìn một màn hình biết cả trăm công ty đang đến đâu</b>. Với cách mỗi công ty một dự án, muốn xem tổng thể phải mở từng dự án một.",
+  "Danh sách khách có nhiều chỗ lạ: 8 công ty do hai ba kế toán cùng phụ trách, hai công ty ghi cùng một mã số thuế, hai nhân viên trùng tên, 61 công ty đã ngưng hoặc trả khách. <b>Nhập thẳng thì sẽ sai.</b>"
+ ],
+ did:[
+  "Hỏi trước khi nhập: gom các chỗ lạ thành <b>9 câu hỏi xác nhận</b>, gửi chủ văn phòng kèm hạn trả lời trong ngày.",
+  "Nhập 121 công ty, và liệt kê 61 công ty chưa nhập theo từng lý do để khách quyết định.",
+  "Đề xuất cách khác: gom về một bảng chung, mỗi công ty một dòng, theo dõi theo quý. <b>Cho chạy song song hai cách</b> để khách tự thử rồi chọn.",
+  "Làm bài thuyết trình 7 trang (8–10 phút) và 3 video hướng dẫn riêng cho quản lý, kế toán và người dùng điện thoại."
+ ],
+ quote:null,
+ result:"Bộ bàn giao gồm bài thuyết trình, 5 file Excel nhập liệu và 3 video. Số liệu trong bản dùng thử được ghi rõ là số minh họa.",
+ lesson:"Dữ liệu của khách luôn có ngoại lệ. Liệt kê chúng và hỏi một lượt trước khi nhập rẻ hơn nhiều so với sửa sau khi đã nhập.",
+ tech:[
+  "129 dòng của 14 nhóm → gộp 8 công ty trùng nhóm → 121 dự án.",
+  "61 công ty chưa nhập chia 4 nhóm lý do: 21 tạm ngưng/giải thể, 8 dừng dịch vụ, 17 trả khách, 15 dữ liệu trắng.",
+  "Đề xuất bảng chung: công ty là dòng, kế toán là nhóm, mã số thuế/quý/ngày nộp là cột, thêm dashboard tự cập nhật."
+ ],
+ outcome:true
+},
+{
+ ind:"bds",
+ title:"Vẽ lại đường đi của tiền trong một công ty bất động sản",
+ ctx:"Công ty có 3 quy trình tài chính cần đưa lên hệ thống: xin mua hàng, xin thanh toán, xin tạm ứng rồi hoàn ứng.",
+ chips:["3 quy trình, 4 / 5 / 6 bước","Có hạn xử lý từng bước","Người duyệt khác nhau theo khoản chi"],
+ problem:"Mô tả sao cho người dựng hệ thống không phải hỏi lại, và nhân viên không phải gõ lại cùng một thông tin ở mỗi bước.",
+ spot:[
+  "Ba quy trình thực chất <b>nối vào nhau</b>: mua hàng xong thì phải xin thanh toán, hoàn ứng cũng đi qua thanh toán. Vẽ rời từng cái sẽ sót các mối nối.",
+  "Người duyệt khác nhau tùy khoản chi: chi phát sinh qua trưởng bộ phận rồi lên phó tổng giám đốc, chi định kỳ lên thẳng phó tổng giám đốc."
+ ],
+ did:[
+  "Với từng bước, ghi rõ <b>ai làm, làm trong bao lâu, và bàn giao thông tin gì cho bước sau</b>. Ví dụ kế toán duyệt trong 1 ngày, phó tổng giám đốc 3 ngày, thủ quỹ chi trong 24 giờ.",
+  "Thiết kế để phiếu duyệt xong tự chuyển sang người kế tiếp kèm đủ thông tin, không ai phải nhập lại."
+ ],
+ quote:null,
+ result:"Bộ mô tả để điền thẳng vào bảng quy trình của khách: từng ô chỉ rõ bước, hạn và thông tin bàn giao.",
+ lesson:"Mô tả quy trình bằng \"bước này giao gì cho bước sau\" chứ không chỉ \"ai làm\". Đó là chỗ nhân viên hay phải nhập lại và rồi bỏ dùng.",
+ tech:[
+  "Quy trình mua hàng (5 bước) kết thúc bằng việc lập phiếu thanh toán; hoàn ứng (6 bước) cũng chạy qua phiếu thanh toán. Các quy trình nối nhau bằng mã phiếu."
+ ],
+ outcome:true
+},
+{
+ ind:"xnk",
+ title:"Bán hàng chốt xong, phòng khác tự nhận việc, và gỡ chỗ đứt giữa hai phần mềm",
+ ctx:"Một công ty sản xuất và xuất khẩu vật liệu công nghiệp, bán hàng qua ba đơn vị xuất hàng. Mình làm sâu với hai phòng: phòng Filler và phòng may mặc, và họp với hai phòng này rất nhiều lần để chốt cách làm.",
+ chips:["Phòng Filler: 6 quy trình","Rút gọn gần một nửa số bước (27→14, 26→13)","10 quy trình chuyển sang hệ thống mới","Làm việc trực tiếp với 2 phòng"],
+ problem:"Phòng Filler đang dùng hai phần mềm tách rời: bán hàng một nơi, duyệt mẫu và xử lý đơn một nơi khác. Việc phải báo tay qua lại, dữ liệu nhập lại hai lần. Cần đưa về một nền tảng để bán hàng chốt xong thì phòng nhận việc tự có việc.",
+ spot:[
+  "<b>Chỗ đứt nằm giữa hai phần mềm:</b> không có người nhận mặc định khi quy trình này chuyển sang quy trình kia, nên việc dễ kẹt mà không ai biết.",
+  "<b>Quy trình cũ phình to và trôi cấu hình:</b> quy trình duyệt mẫu có 27 khối cho khoảng 12 bước thật, có một đường dẫn tới bước không còn tồn tại, và chức danh người duyệt bị gọi lẫn lộn.",
+  "<b>Việc sinh nhầm, sinh trùng:</b> nếu không đặt điều kiện thì thương vụ sang giai đoạn nào cũng sinh việc; thao tác lặp lại có thể tạo hai việc giống nhau."
+ ],
+ did:[
+  "Viết bản phân tích giá trị cho phòng Filler. Mỗi nhận định gắn nhãn <b>đã kiểm chứng / suy luận / chưa kiểm chứng</b>, không hứa con số tiết kiệm khi chưa có số liệu nền, và đề xuất chạy thử 2 quy trình trước khi chuyển hết.",
+  "Dựng thử quy trình duyệt mẫu và quy trình xử lý đơn nội bộ: <b>27 khối còn 14, 26 khối còn 13</b> cho cùng nội dung nghiệp vụ.",
+  "Làm bộ nối tự động giữa bán hàng và xử lý đơn. Dựng sẵn nhưng <b>chưa bật cho tới khi khách có khóa kết nối</b>, và không để khóa đi qua tin nhắn.",
+  "Tự viết công cụ đọc quy trình cũ rồi dựng quy trình mới từ bản mô tả đó: <b>10 quy trình đi qua cách này</b>, thay vì làm tay từng cái.",
+  "Soạn chỉ dẫn cho AI đọc hợp đồng và phiếu báo giá: chỉ điền thông tin có trong tài liệu, không có thì để trống, không đoán.",
+  "Làm quy trình cho phòng may mặc, họp nhiều lần với phòng này để chốt từng bước."
+ ],
+ quote:null,
+ result:"Bản phân tích giá trị cho phòng Filler (có bản 3 trang cho lãnh đạo), hướng dẫn nối bán hàng sang xử lý đơn gồm 9 ảnh chụp, và các quy trình đã dựng theo từng phòng.",
+ lesson:"Dựng và bật là hai việc khác nhau: dựng bản nháp, thử, rồi mới bật. Và khi chưa có số liệu thì nói rõ là chưa có, người ra quyết định tin mình hơn.",
+ tech:[
+  "Hai pha cho mỗi quy trình: trích xuất cấu hình từ Service 1.0 ra file spec (trường, bảng, công thức lợi nhuận, bước, người phụ trách), rồi dựng BPM 3.0 từ spec.",
+  "Chuỗi tự động hóa: sự kiện thương vụ đổi giai đoạn → điều kiện \"giai đoạn = Gửi mẫu\" → gọi API tạo việc (POST), khóa API đặt ở header; body JSON có idempotency_key ghép từ mã thương vụ để chống tạo trùng.",
+  "Người duyệt lấy từ biến (ví dụ Sales phụ trách) thay vì gán cứng tên; kết thúc quy trình có outcome riêng như \"KH không đồng ý\".",
+  "Khối AI scan: đầu vào file xác nhận đơn hàng và hợp đồng đã ký; đầu ra số ref, bảng đơn hàng 12 cột, quy cách đóng hàng; bật chế độ người xem lại trước khi chốt.",
+  "Mẫu in: chỉ dùng biến có trong danh sách của dịch vụ; ô số không dùng hậu tố .text vì sẽ in số thành chữ."
+ ],
+ outcome:true
+},
+{
+ ind:"xaydung",
+ title:"Thiết lập hệ thống cho công ty xây dựng và hướng dẫn nhân viên dùng",
+ ctx:"Một công ty xây dựng đưa vào dùng nền tảng quản trị. Ở deal này mình là người hỗ trợ (không dẫn dự án): phần lớn việc của mình là thiết lập, ngoài ra có hướng dẫn nhân viên dùng các ứng dụng văn phòng.",
+ chips:["Vai hỗ trợ thiết lập","Hướng dẫn nhân viên dùng ứng dụng văn phòng"],
+ problem:"Đưa công ty vào dùng nền tảng: dựng cấu hình ban đầu cho chạy được, rồi để nhân viên tự dùng được hằng ngày.",
+ spot:[
+  "<span class=\"todo\">✎ Bạn bổ sung: khi hướng dẫn, nhân viên hay vướng ở đâu, bạn đổi cách làm gì.</span>"
+ ],
+ did:[
+  "Làm phần thiết lập theo yêu cầu của dự án.",
+  "Hướng dẫn nhân viên công ty dùng các ứng dụng văn phòng."
+ ],
+ quote:null,
+ result:"Công ty được thiết lập xong để bắt đầu dùng.",
+ lesson:"Làm vai hỗ trợ nghĩa là phải hiểu rõ người dẫn dự án cần gì để làm đúng và nhanh phần của mình.",
+ tech:[],
+ outcome:true
+},
+{
+ ind:"thucpham",
+ title:"Mua nguyên liệu cho xưởng bánh: gom các đề xuất giống nhau để không phải tìm nhà cung cấp nhiều lần",
+ ctx:"Bộ ba quy trình mua hàng mẫu: nhân viên đề xuất mua, phòng mua tìm nhà cung cấp và duyệt giá, rồi nhận hàng. Làm trên môi trường thử với dữ liệu mẫu.",
+ chips:["3 quy trình nối nhau","25 mặt hàng, 6 nhóm hàng","7 nhà cung cấp mẫu"],
+ problem:"Nhiều bộ phận cùng xin mua một loại nguyên liệu. Nếu mỗi đề xuất tự đi tìm nhà cung cấp thì phòng mua phải làm đi làm lại cùng một việc.",
+ spot:[
+  "Muốn gom được thì <b>mỗi đề xuất chỉ thuộc một nhóm hàng</b>. Mình chốt nguyên tắc này trước khi dựng.",
+  "Danh sách hàng hóa phải nằm ở một chỗ duy nhất có cột nhóm hàng. Tách mỗi nhóm một danh sách thì hệ thống không cho chọn lẫn được."
+ ],
+ did:[
+  "Cho phòng mua chọn nhiều đề xuất cùng nhóm hàng và <b>gom thành một phiếu</b>; dòng trùng vật tư được cộng dồn số lượng.",
+  "Mỗi lần giao hàng sinh một phiếu nhận hàng riêng; khi giao đủ thì phiếu chính tự hoàn tất."
+ ],
+ quote:null,
+ result:"Bộ ba quy trình chạy được với dữ liệu mẫu, kèm hướng dẫn thao tác và hoạt ảnh sơ đồ để trình bày.",
+ lesson:"Khi phần mềm đổi (tính năng cũ không còn), mình làm lại theo cách mới và ghi ngày cập nhật ngay đầu tài liệu. Dữ liệu giá và tồn kho ghi rõ là số mẫu.",
+ tech:[
+  "Một dataset hàng hóa với cột Hạng mục, xem theo hạng mục bằng view thay vì tách dataset.",
+  "Bật Job consolidation ở QT 2 để gom đơn của QT 1; phiếu nhận hàng của QT 3 tạo bằng sub job qua cơ chế Links."
+ ],
+ outcome:true
+},
+{
+ ind:"hoc",
+ title:"Nút xác nhận bị khóa mà không báo lý do: mình đoán nguyên nhân, thử, và đoán đúng",
+ ctx:"Bài thực hành nối ba phần mềm: tiếp nhận tin nhắn khách, sàng lọc khách tiềm năng, quản lý cơ hội bán hàng. Dựng cho một quán cà phê hạt rang giả định, trên môi trường demo.",
+ chips:["3 phần mềm nối nhau","Case giả định","Ghi nhật ký theo ngày"],
+ problem:"Khi chuyển một khách tiềm năng sang bộ phận bán hàng, nút xác nhận bị khóa và không có thông báo lỗi nào.",
+ spot:[
+  "Ô \"nơi lưu thông tin liên hệ\" chỉ có đúng một lựa chọn là \"không có\". Mình đoán hệ thống cần <b>hai đường nối</b> chứ không phải một, và mình mới tạo một."
+ ],
+ did:[
+  "Tạo thêm đường nối còn thiếu, chuyển lại và thấy cơ hội bán hàng hiện đúng chỗ, đúng người phụ trách.",
+  "Ghi rõ phần <b>đã kiểm chứng</b> và phần <b>chưa kiểm</b> (một đoạn cần hội thoại thật mới thử được)."
+ ],
+ quote:null,
+ result:"Giả thuyết đúng. Bài học được ghi vào danh sách lỗi thường gặp để dùng khi hỗ trợ khách thật.",
+ lesson:"Luôn tách \"đã xác nhận\" và \"chưa kiểm\" trong nhật ký. Mình mang thói quen này sang các dự án thật.",
+ tech:[
+  "Chế độ Convert \"Liên hệ & Giao dịch\" cần 2 Exchange: một sang dịch vụ Contact, một sang pipeline Sales; thiếu một cái thì nút xác nhận bị khóa không báo lỗi.",
+  "Tự ánh xạ được 9/18 trường."
+ ],
+ outcome:false
+}
+];
+const MIRROR = [
+ ["Kỳ vọng lớn nhất lộ muộn","Chi tiết \"bảng tổng phải thấy ai làm, hạn nào\" chỉ lộ ở phút ~49 trên 57, và câu trả lời là \"chưa đáp ứng, về trao đổi\".","Lần sau: tự thử cách hiển thị đó trên hệ thống trước buổi, mang sẵn 2–3 mẫu để khách chọn, và hỏi sớm \"mỗi sáng anh muốn thấy gì trên một màn hình?\""],
+ ["Một buổi ôm quá nhiều việc","Khảo sát, hướng dẫn tài khoản, demo điện thoại và dashboard dồn trong 57 phút; quyết định chính chỉ tới gần cuối.","Lần sau: tách buổi khảo sát khỏi buổi làm quen thao tác theo vai trò, đưa phần tài khoản vào tài liệu gửi trước."],
+ ["Thuật ngữ nền tảng lọt vào lời nói","Khách phải hỏi lại \"nhóm công việc là cái gì\".","Lần sau: dùng từ của khách (hạng mục, giai đoạn), chỉ giải thích từ của nền tảng khi cần."]
+];
+const TOOLS = [
+ ["Bộ công cụ chuẩn bị và tổng kết buổi khảo sát","Giúp mình đi họp với giả thuyết sẵn, danh sách câu hỏi xếp ưu tiên, và ra về với bản tổng kết có người – việc – hạn."],
+ ["Công cụ chuyển quy trình sang hệ thống mới","Thay vì làm tay từng quy trình, đọc bản cũ rồi dựng bản mới tự động."],
+ ["Công cụ tìm lỗi tự động hóa","Tìm nguyên nhân khi hệ thống báo thành công nhưng dữ liệu không thay đổi."],
+ ["Trang hướng dẫn sử dụng một file","Có ảnh khoanh nút, video máy tính và điện thoại, ô tìm kiếm. Gửi cho khách là xem được ngay."],
+ ["Công cụ đổi file khách sang định dạng nhập","Chuyển danh sách Excel của khách thành file nhập hệ thống, có kiểm tra thứ tự việc."],
+ ["Biểu mẫu thu đánh giá sau buổi đào tạo","Trang web nhỏ thu phản hồi của người học."]
+];
+/* ============ VẼ TRANG ============ */
+const $=s=>document.querySelector(s);
+$("#who").textContent=ME.who; $("#contact").textContent=ME.contact;
+const todo=t=>`<span class="todo">✎ ${t}</span>`;
+$("#indlist").textContent=[...new Set(CASES.map(c=>INDUSTRIES[c.ind].name))].join(", ");
+$("#ptab").innerHTML=CASES.map(c=>{const I=INDUSTRIES[c.ind],m=META[c.ind],r=ROLE[m.role];
+ return `<tr><td><span class="ib" style="--c:${I.color}"><i></i>${I.name}</span></td><td><b>${m.short}</b></td><td>${m.scale||todo("bổ sung")}</td><td>${r?`<span class="role ${r[0]}">${r[1]}</span>`:todo("bạn xác nhận")}</td><td>${m.mods}</td><td>${m.deep?`<a class="lnk" href="#cs-${c.ind}">Xem case →</a>`:""}</td></tr>`}).join("");
+const row=(h,b)=>`<div class="rw"><h4>${h}</h4><div>${b}</div></div>`;
+$("#cases").innerHTML=CASES.filter(c=>META[c.ind].deep).map(c=>{
+ const I=INDUSTRIES[c.ind],m=META[c.ind],r=ROLE[m.role];
+ return `<article class="cs2" id="cs-${c.ind}" style="--c:${I.color}">
+ <div class="hd"><div class="badge"><i></i>${I.name}</div><h3 style="font-size:23px;line-height:1.3;margin:8px 0 6px;max-width:36ch">${c.title}</h3>
+ <div class="rl">Phần mình làm: ${r?`<span class="role ${r[0]}">${r[1]}</span>`:todo("bạn xác nhận: trực tiếp / phối hợp / team làm")}</div></div>
+ ${row("Bối cảnh khách hàng",`<p>${c.ctx}</p>`)}
+ ${row("Vấn đề kinh doanh",`<p>${c.problem}</p>`)}
+ ${c.quote?row("Lời khách",`<p>${c.quote[0]}</p><p style="font-size:12px;color:var(--mut)">${c.quote[1]}</p>`):""}
+ ${row("Điều mình nhận ra",`<ul>${c.spot.map(x=>`<li>${x}</li>`).join("")}</ul>`)}
+ ${row("Giải pháp & triển khai",`<ul>${c.did.map(x=>`<li>${x}</li>`).join("")}</ul>`)}
+ ${row("Sản phẩm bàn giao",`<p>${c.result}</p>${c.outcome?todo("kết quả cuối khách chọn / đưa vào dùng"):""}`)}
+ ${row("Bài học",`<p>${c.lesson}</p>`)}
+ ${c.tech&&c.tech.length?`<details class="tech"><summary>Chi tiết kỹ thuật (dành cho người cùng nghề)</summary><ul>${c.tech.map(x=>`<li>${x}</li>`).join("")}</ul></details>`:""}
+ </article>`}).join("");
+$("#oth").innerHTML=CASES.filter(c=>!META[c.ind].deep).map(c=>{const I=INDUSTRIES[c.ind],m=META[c.ind],r=ROLE[m.role];
+ return `<div class="oc" style="--c:${I.color}"><div class="badge"><i></i>${I.name}</div><h3>${m.short}</h3><p>${c.problem}</p><div class="mods">${m.mods}${r?` · <span class="role ${r[0]}">${r[1]}</span>`:""}</div></div>`}).join("");
+$("#sk").innerHTML=SK.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join("");
+$("#mirror").innerHTML=MIRROR.map(([t,d,n])=>`<div class="tool"><h3>${t}</h3><p>${d}</p><p style="color:var(--acc)">→ ${n}</p></div>`).join("");
+$("#tools").innerHTML=`<h3 style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Đồ nghề tự xây</h3>`+TOOLS.map(([t,d])=>`<div class="tool"><h3>${t}</h3><p>${d}</p></div>`).join("");
+</script>
+</body>
+</html>
